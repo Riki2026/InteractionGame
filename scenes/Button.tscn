@@ -1,0 +1,159 @@
+[gd_scene format=4 uid="uid://ccn4e83cffc6f"]
+
+[ext_resource type="Texture2D" uid="uid://blxne7m22v7k6" path="res://assets/kenney_factory-kit_3.0/Models/GLB format/Textures/colormap.png" id="1_1xt0e"]
+[ext_resource type="Script" uid="uid://dakxu5qvje15v" path="res://scripts/Button.cs" id="1_rtit6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1xt0e"]
+size = Vector3(0.501709, 0.1015625, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qwkd2"]
+resource_name = "colormap"
+cull_mode = 2
+albedo_texture = ExtResource("1_1xt0e")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_82rda"]
+_surfaces = [{
+"aabb": AABB(-0.25, 0, -0.25, 0.5, 0.1, 0.5),
+"format": 34896613377,
+"index_count": 192,
+"index_data": PackedByteArray("EAABABEAAQAQAAAAEQACABAAAAAQAAIAAgALAAAAEgALAAIAEwAAAAsACwASABMAAAAUAAEAFAAAABMAFQACABEAAgAVABIAAwARAAEAEwAWABQAEwASAAgAFAAWAA0AFQANABIADQAVABQADQAXABIAFwAIABIADQAWABgAGAAXAA0AEwAYABYADgAUABUAFAAOAAEAFQAHAA4AEQAHABUADgAZAAEAGQAOAAcAEQAaAAcABwAaABkAEQADABoAGQAbAAEAAQAbAAMABQAZABoAGQAFABsAGgAMAAUAAwAMABoABQAcABsAHAAFAAwAHQADABsAGwAEAB0AHAAEABsAAwAdAA8ADwAdAAQAAwAJAAwADAAJABwAAwAPAAgAAwAIAAkABAAGAA8ADwAGAB4AHgAGAAQAHgAIAA8AHAAeAAQACAAeABMAEwAeABgAHwAJAAgAFwAfAAgACgAcAAkAHgAcAAoACQAfAAoAHgAKABgACgAfABcAFwAYAAoA"),
+"lods": [0.18213913, PackedByteArray("AAABAAIAAwACAAEAAgALAAAAAgAHAAsAAgAMAAcAAgADAAwABwANAAsABwAMAA4ADQAHAA4AAAAOAAEADQAIAAsAAAALAAgADgAEAAEAAQAEAAMAAAAKAA4ADQAOAAoAAAAGAAoACAAGAAAACQANAAoADQAJAAgAAwAIAAkAAwAJAAwAAwAPAAgABgAIAA8ADwADAAQABAAGAA8ABgAFAAoABQAGAAQACgAFAAkADAAJAAUADgAFAAQABQAOAAwA"), 0.27320868, PackedByteArray("AAABAAIAAwACAAEAAQAEAAMABQAEAAEAAAAFAAEABAAGAAMABQAGAAQAAgADAAcAAAACAAgABgAIAAMABwAIAAIACAAGAAAAAwAIAAkABwAJAAgAAwAJAAcABwAJAAUAAAAGAAoACQAHAAoAAAAKAAUACgAFAAkABwAFAAoABgAFAAoA")],
+"name": "colormap",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("/////2XmAABl5v//AAAAAP//AACZGQAAmRkAAAAAAAAAAP//mRkAAJc3//+XNwAAAAD//2XmAABnyAAAlzcAAJkZAAD//wAAmRkAAP9/AACXN///Z8gAAP//AABl5gAAlzcAAJc3AABnyAAAZ8gAAGfI//+XNwAAAAAAAGXmAAD/////mRkAAGXmAAAAAAAAZeYAAP//AABl5v////8AAGXm////fwAAZeYAAP9/AABnyP//Z8gAAP9/AABl5gAA/3///2XmAAD/f///mRkAAP9/AACZGQAAmRn//wAAAACZGf///38AAAAAAACZGQAAmRn/////AACXNwAAZ8gAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vspn5"]
+resource_name = "button-floor-round_button-floor-round"
+_surfaces = [{
+"aabb": AABB(-0.25, 0, -0.25, 0.5, 0.1, 0.5),
+"attribute_data": PackedByteArray("/1dlxv9XZcb/V5j5/1eY+f9XmPn/V2XG/1dlxv8XZcb/F2XG/xdlxv8XZcb/F2XG/xdlxv8XmPn/F5j5/xeY+f8XmPn/F5j5/xeY+f8XmPn/F2XG/xdlxv9XmPn/V5j5/xdlxv8XmPn/F5j5/xeY+f8XmPn/F5j5/xdlxv8XmPn/V2XG/1eY+f9XZcb/V5j5/1eY+f9XZcb/V5j5/1dlxv9XZcb/V5j5/1dlxv9XmPn/V5j5/1dlxv9XZcb/V2XG/1eY+f9XmPn/V2XG/1dlxv9XZcb/V5j5/1eY+f8XZcb/F2XG/xdlxv8XZcb/F2XG/xdlxv8XZcb/F2XG/xdlxv8XmPn/F5j5/xeY+f8XmPn/F5j5/xeY+f8XmPn/F5j5/xdlxv8XZcb/F5j5/xdlxv8XmPn/F5j5/xdlxv8XZcb/F5j5/xdlxv8XZcb/F2XG/xeY+f8XZcb/F5j5/xeY+f8XZcb/F5j5/xeY+f8XZcb/F2XG/xeY+f8XmPn/F2XG"),
+"format": 34896613399,
+"index_count": 192,
+"index_data": PackedByteArray("IAABACEAIQACACAAAAAiACMAIwAWAAAAJAAEACUAJQAGACQAFwAmACcAJwAFABcAKAApAAMAAwAqACgAKwAsAC0ALQAuACsALwAwADEAMQAyAC8AMwA0ADUANQA2ADMACQA3AAcABwA4AAkAOAAHADkAOAAYAAkAOQA6ADgAGAA7AAkAOQA8ADoAOwA9AAkAOwAIAD0ACAA+AD0APgAKAD0AOQA/ADwAPgA/AAoAPwALAAoAPwA+AAwAPwAMADwAQAAZAA8ADwBBAEAAQQAPAEIAQQAaAEAAQgANAEEAGgBDAEAAQgBEAA0AQwAOAEAAQwBFAA4ARQARAA4AQgAQAEQAEAAOABEAEAAbAEQAEAARABsAEAAcAA4AEABGABwAHQBHAEgASABJAB0ASgASAB4AHgBLAEoATABNAE4ATgBPAEwAUAAfABQAFABRAFAAUgBTAFQAVAATAFIAFQBVAFYAVgBXABUAWABZAFoAWgBbAFgAXABdAF4AXgBfAFwA"),
+"lods": [0.18213913, PackedByteArray("AAABAAIABAACAAEAAgAWAAAAAQAGAAQAAAAWAAMAFwAEAAYAAwAFAAAABgAFABcABQADABcABwAYAAkAGAAKAAkABwAMABgAGAAIAAoABwALAAwACAALAAoACwAIAAwADwANABkADQAaABkADwAbAA0AGgAOABkADwAQABsAGgARAA4AEAARABsAEAAOABEAEAAcAA4AHQASAB4AEgAfAB4AHQAeABUAFAAeAB8AEwAdABUAFQAUABMAHwATABQA"), 0.27320868, PackedByteArray("AAABAAIAAAACAAMABAACAAEAAwAFAAAABQADAAQABgAFAAQAAQAGAAQABwAIAAkACAAKAAkACAALAAoABwALAAwACwAIAAwABwAMAAgADQAOAA8ADwAQAA0AEAAOABEADQARAA4AEAARAA0AEgATABQAFQAUABMAEgAUABUAEwASABUA")],
+"material": SubResource("StandardMaterial3D_qwkd2"),
+"name": "colormap",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 96,
+"vertex_data": PackedByteArray("/////2Xm/69l5v//AAD/7///AACZGf/PmRkAAP///4+ZGQAAAAD/7wAA//9l5v+vAAD//5kZ/8//////Zeb//5c3//+XN///Zeb//wAA//8AAP//mRn//wAA//9l5v//lzf//2fI//9nyAAAlzf/v5kZAAD///+///8AAJkZ/7+ZGQAAAAD/v5kZAAD/f/+/Z8gAAJc3/5+ZGQAA/3//v5c3//+XN/+flzf//2fI/9///wAAZeb/rwAAAABl5v+vZ8j//5c3/////wAAZeb/v2fIAABnyP+/lzcAAJc3/78AAAAAZeb/v2fIAABnyP/fZ8j//5c3/5+XNwAAlzf/n/////+ZGf/PZeYAAAAA/+//////mRn/z///AACZGf/PAAAAAJkZ/8+ZGf//AAD/7wAAAACZGf/PAAD//5kZ/89l5v//////j2XmAAD///+PmRn//////4+ZGQAAAAD/72XmAAAAAP/vZeb//wAA/++ZGf//AAD/75kZ//////+PmRkAAP///48AAAAAZeb/rwAA//9l5v+vZeb//////4//////Zeb/r///AABl5v+vZeYAAP///4//////mRn//2Xm////f///Zeb///////9nyP//Z8j///9///+ZGf///3///2Xm//+ZGf//AAD//5kZ////f///mRn///////9l5gAA////v2XmAAD/f/+/ZeYAAAAA/7//fwAAZeb/v/9/AACZGf+/lzcAAGfI/78AAAAAmRn/v2XmAAD/f/+/Zeb///9//79nyP//Z8j/32XmAAD/f/+/Zeb///9//79nyAAAlzf/n/9/AACZGQCA/3///5kZAIBnyP//lzf/n/9/AACZGQCA/3///5kZAICZGf///3//v5c3//+XN/+flzcAAJc3/5+ZGf///3//v5kZAAD/f/+/lzcAAGfI/9+XN///Z8j/35c3AABnyP/f/38AAGXm////f///Zeb///9///9l5v///38AAGXm//9nyAAAZ8j/32fI//9nyP/f/38AAP9/AAD/fwAA/3////9/////f////3////9//7//f/+//3//v/9//7//f/+//3//vwAA/38AAP9/AAD/fwAA/38AAP9//3////9/AAD/fwAA/38AAP9/AAD/f////3//vwAA/38AAP9/AAD/fwAA/3//f////3////9/AAD/fwAA/38AAP9/AAD/fwAA/3////9/////f////3////9/AAD/fwAA/3////9/////fwAA/38AAP9/////f////3////9/////f////38AAP9/AAD/fwAA/38AAP9//7//f/+//3//v/9//7//f/+//3//v/9//7//f/+//3//vwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/3//f////3////9/////f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/3////9/////f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_82rda")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_p1k8c"]
+_surfaces = [{
+"aabb": AABB(-0.2, 0.1, -0.2, 0.4, 0.050000004, 0.4),
+"format": 34896613377,
+"index_count": 84,
+"index_data": PackedByteArray("CQADAAAACgAAAAMAAwALAAoAAAAKAAYABgAKAAsABAALAAMACwAEAAYADAAEAAMABgAEAAwADAADAAkADQAAAAYAAAANAAkADAAOAAYADQAGAA4ADgAMAAEAAQAMAAkAAgAJAA0AAQAJAAIADQAFAAIABQANAA4AAgAIAAEACAACAAUAAQAHAA4ABwABAAgABQAOAAcACAAPAAcABwAPAAUABQAPAAgA"),
+"lods": [0.0647361, PackedByteArray("AAAFAAMABQAAAAYAAgADAAUABgAAAAQAAwAEAAAABAAHAAYABQAGAAcAAQAEAAMAAQADAAIABwAEAAEACAACAAUABQAHAAgAAgAIAAEABwABAAgA"), 0.30316997, PackedByteArray("AAABAAIAAQADAAIAAgADAAAAAQAEAAMAAwAEAAAAAAAEAAEA")],
+"name": "colormap",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("lzf//2fIAACB2gAAfSUAAIHaAACB2gAAfSUAAIHaAAB9JQAAfSUAAGfI//9nyAAAlzf//5c3AABnyP//lzcAAP//AAD/fwAA/38AAP//AACZGf///38AAAAAAAD/fwAA/38AAAAAAAD/f///ZeYAAP9///+ZGQAAZeb///9/AAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vtt2d"]
+resource_name = "button-floor-round_button"
+_surfaces = [{
+"aabb": AABB(-0.2, 0.1, -0.2, 0.4, 0.050000004, 0.4),
+"attribute_data": PackedByteArray("/1dlxv9Xdtf/V3bX/1d21/9Xdtf/V3bX/1d21/9Xdtf/V3bX/1dlxv9Xdtf/V2XG/1dlxv9Xdtf/12XG/9dlxv/XZcb/12XG/1d21/9XZcb/V2XG/1d21/9XZcb/V3bX/1dlxv9XZcb/V2XG/1d21/9Xdtf/V2XG/1d21/9Xdtf/V2XG/1dlxv9Xdtf/V3bX/1dlxv9Xdtf/V3bX/1dlxv9XZcb/V3bX/1d21/9Xdtf/12XG/9dlxv/XZcb/12XG"),
+"format": 34896613399,
+"index_count": 84,
+"index_data": PackedByteArray("EgAEAAAAAAATABIADAABAAoACgAUAAwAAgAVABYAFgAJAAIAFwADAAsACwAYABcAGQAaABsAGwAcABkAHQAeAB8AHwAgAB0AIQAiACMAIwAkACEAJQAmACcAJwAoACUABwANAAUABQApAAcABQAqACkAKgAGACkAKgAIAAYACAArAAYAEAAsAA4ADgAtABAADgAuAC0ALgAPAC0ALgARAA8AEQAvAA8A"),
+"lods": [0.0647361, PackedByteArray("AAAJAAQAAgAEAAkABAADAAAACgACAAkACwAAAAMACQAMAAoAAwAMAAsADAABAAoADAADAAEABwANAAUABQAGAAcABQAIAAYADgAPABAADgARAA8A"), 0.30316997, PackedByteArray("AAABAAIAAAADAAEAAgAEAAAABAADAAAABQAGAAcABQAIAAYA")],
+"material": SubResource("StandardMaterial3D_qwkd2"),
+"name": "colormap",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("lzf//2fIMKiB2gAAfSW+3oHaAACB2jCofSUAAH0lvt59JQAAgdowqIHaAAB9Jf+/fSUAAIHa/7+B2gAAgdr/v30lAAB9Jf+/Z8j//2fIMKj//wAA/382yJc3//+XN77eZ8j//5c3vt7//wAA/3//v2fI//9nyP//lzf//5c3//9nyP//lzf//5c3//9nyP///38AAP//Sp3/f///ZeZKnWXm////fzbI/38AAP//Sp3/f///ZeZKnQAAAAD/fzbImRn///9/NshnyP//Z8hjrWXm////f8fB//8AAP9/x8GB2gAAgdpjrZc3//+XN3zlfSUAAH0lfOX/fwAAAACW/P9///+ZGZb8/3///5kZlvz/fwAAAACW/IHaAAB9JXzlZ8j//5c3fOV9JQAAgdpjrQAAAAD/f8fBmRn///9/x8GXN///Z8hjrf9/AAD///+//38AAAAA/78AAAAA/3//v2Xm////f////3///5kZ////f///Zeb//5kZ////f///ScHLuw6vehYzxElBeZbw0EnBy7sAAP9/AAD/fwAA/38AAP9/M8RJQWyzYRB5lvDQDq96FgAA/3//f/+//3//v/9//7//f/+/5dXuiuXV7opss2EQEPXlVRD15VVhkJLMYZCSzPLGDiUxtu4kMbbuJPLGDiWZgYfamYGH2gWLmNYFi5jWZakFC2WpBQt3pZkBd6WZAQ6lDLntpMzJ7aTMyQ6lDLkAAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_p1k8c")
+
+[sub_resource type="Animation" id="Animation_rqmx1"]
+resource_name = "toggle"
+length = 0.5
+tracks/0/type = "position_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("button-floor-round/button")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.033333335, 1, 0, -0.00012641978, 0, 0.06666667, 1, 0, -0.0020227164, 0, 0.1, 1, 0, -0.010240002, 0, 0.13333334, 1, 0, -0.03102914, 0, 0.16666667, 1, 0, -0.04506173, 0, 0.2, 1, 0, -0.04936, 0, 0.3, 1, 0, -0.04936, 0, 0.33333334, 1, 0, -0.04506173, 0, 0.36666667, 1, 0, -0.031029135, 0, 0.4, 1, 0, -0.0102400035, 0, 0.43333334, 1, 0, -0.00202272, 0, 0.5, 1, 0, 0, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("button-floor-round/button")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, -1)
+
+[sub_resource type="Animation" id="Animation_wmwl6"]
+resource_name = "toggle-off"
+length = 0.2
+tracks/0/type = "position_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("button-floor-round/button")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, -0.05, 0, 0.033333335, 1, 0, -0.0496958, 0, 0.06666667, 1, 0, -0.04506173, 0, 0.13333334, 1, 0, -0.004938272, 0, 0.2, 1, 0, 0, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("button-floor-round/button")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, -1)
+
+[sub_resource type="Animation" id="Animation_dkcl5"]
+resource_name = "toggle-on"
+length = 0.2
+tracks/0/type = "position_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("button-floor-round/button")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.033333335, 1, 0, -0.00030419754, 0, 0.06666667, 1, 0, -0.0049382723, 0, 0.13333334, 1, 0, -0.04506173, 0, 0.2, 1, 0, -0.05, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("button-floor-round/button")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, -1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0ly2d"]
+_data = {
+&"toggle": SubResource("Animation_rqmx1"),
+&"toggle-off": SubResource("Animation_wmwl6"),
+&"toggle-on": SubResource("Animation_dkcl5")
+}
+
+[node name="Button" type="StaticBody3D" unique_id=2078991864 node_paths=PackedStringArray("animationPlayer")]
+collision_layer = 4
+script = ExtResource("1_rtit6")
+animationPlayer = NodePath("AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=680429516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05078125, 0)
+shape = SubResource("BoxShape3D_1xt0e")
+
+[node name="button-floor-round" type="MeshInstance3D" parent="." unique_id=250812954]
+mesh = SubResource("ArrayMesh_vspn5")
+
+[node name="button" type="MeshInstance3D" parent="button-floor-round" unique_id=2059200146]
+mesh = SubResource("ArrayMesh_vtt2d")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1308956314]
+libraries/ = SubResource("AnimationLibrary_0ly2d")

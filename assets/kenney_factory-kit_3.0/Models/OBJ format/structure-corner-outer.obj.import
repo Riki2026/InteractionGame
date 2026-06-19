@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://buk3w2gsuh5jt"
+path="res://.godot/imported/structure-corner-outer.obj-eca1ee76a73a25d686e2a1ea892de82e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/structure-corner-outer.obj-eca1ee76a73a25d686e2a1ea892de82e.mesh"]
+
+source_file="res://assets/kenney_factory-kit_3.0/Models/OBJ format/structure-corner-outer.obj"
+dest_files=["res://.godot/imported/structure-corner-outer.obj-eca1ee76a73a25d686e2a1ea892de82e.mesh", "res://.godot/imported/structure-corner-outer.obj-eca1ee76a73a25d686e2a1ea892de82e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

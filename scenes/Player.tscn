@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://kndavdgqbrsk"]
+
+[ext_resource type="Script" uid="uid://bfelkv87756kx" path="res://scripts/Player.cs" id="1_p0vlq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5q5h1"]
+height = 1.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0vlq"]
+height = 1.5
+
+[node name="Player" type="CharacterBody3D" unique_id=1085832464 node_paths=PackedStringArray("interactionRay", "head", "camera")]
+collision_mask = 2
+script = ExtResource("1_p0vlq")
+interactionRay = NodePath("Head/Camera3D/Interaction")
+head = NodePath("Head")
+camera = NodePath("Head/Camera3D")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=778403093]
+mesh = SubResource("CapsuleMesh_5q5h1")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1823706234]
+shape = SubResource("CapsuleShape3D_p0vlq")
+
+[node name="Head" type="Node3D" parent="." unique_id=914399647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1828769602]
+
+[node name="Interaction" type="RayCast3D" parent="Head/Camera3D" unique_id=220520902]
+target_position = Vector3(0, 0, -3)
+collision_mask = 6
+debug_shape_custom_color = Color(0.24705882, 1, 0, 0.10980392)

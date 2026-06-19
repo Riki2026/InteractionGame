@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bp81cj5wbbv1w"]
+
+[ext_resource type="Script" uid="uid://cg6axgb5c8m6y" path="res://scripts/Game.cs" id="1_ibkli"]
+[ext_resource type="PackedScene" uid="uid://kndavdgqbrsk" path="res://scenes/Player.tscn" id="2_qbsmt"]
+[ext_resource type="PackedScene" uid="uid://vco3ea5vc7x8" path="res://scenes/Lever.tscn" id="3_cpr0p"]
+[ext_resource type="PackedScene" uid="uid://d1535pikxtuny" path="res://scenes/Door.tscn" id="4_78awf"]
+[ext_resource type="ArrayMesh" uid="uid://ckvijpg8t4eka" path="res://assets/kenney_factory-kit_3.0/Models/OBJ format/structure-wall.obj" id="5_aug50"]
+[ext_resource type="ArrayMesh" uid="uid://dj1f1hoqnghb7" path="res://assets/kenney_factory-kit_3.0/Models/OBJ format/structure-doorway.obj" id="6_kiw3p"]
+[ext_resource type="PackedScene" uid="uid://do8iqpjim1tf7" path="res://scenes/UI.tscn" id="7_kiw3p"]
+[ext_resource type="PackedScene" uid="uid://ccn4e83cffc6f" path="res://scenes/Button.tscn" id="8_400sg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibkli"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_qbsmt"]
+sky_material = SubResource("ProceduralSkyMaterial_ibkli")
+
+[sub_resource type="Environment" id="Environment_cpr0p"]
+background_mode = 2
+sky = SubResource("Sky_qbsmt")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Game" type="Node3D" unique_id=162582179]
+script = ExtResource("1_ibkli")
+
+[node name="World" type="Node3D" parent="." unique_id=68901363]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=145229770]
+transform = Transform3D(-0.8005954, -0.5189271, 0.2996026, 0.36203736, -0.020492882, 0.9319383, -0.47746828, 0.8545729, 0.20427749, 0, 18.77384, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=2133773865]
+environment = SubResource("Environment_cpr0p")
+
+[node name="Structure" type="CSGCombiner3D" parent="World" unique_id=2053097219]
+use_collision = true
+collision_layer = 2
+
+[node name="Floor" type="CSGBox3D" parent="World/Structure" unique_id=1785956261]
+size = Vector3(20, 1, 20)
+
+[node name="Player" parent="." unique_id=1085832464 instance=ExtResource("2_qbsmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6465616, 1.3203948, 3.5123162)
+
+[node name="Lever" parent="." unique_id=237779877 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(-4.371139e-08, 0, 1, 1, -4.371139e-08, 4.371139e-08, 4.371139e-08, 1, 1.9106855e-15, 1, 1.5, -1.305)
+GroupID = "trigger1"
+
+[node name="door" parent="." unique_id=1773833166 instance=ExtResource("4_78awf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17841554, 0.5, -1.2648678)
+GroupID = "target2"
+
+[node name="StructureWall" type="MeshInstance3D" parent="." unique_id=877701201]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.744, 0.501, -0.8)
+mesh = ExtResource("5_aug50")
+
+[node name="StructureDoorway" type="MeshInstance3D" parent="." unique_id=1776593510]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.174, 0.501, -0.809)
+mesh = ExtResource("6_kiw3p")
+
+[node name="StructureWall2" type="MeshInstance3D" parent="." unique_id=606329527]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.146, 0.501, -0.8)
+mesh = ExtResource("5_aug50")
+
+[node name="UI" parent="." unique_id=1548158657 instance=ExtResource("7_kiw3p")]
+
+[node name="Lever2" parent="." unique_id=1519991198 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(-4.371139e-08, 0, 1, 1, -4.3711385e-08, 4.371139e-08, 4.371139e-08, 1, 3.5527137e-15, -0.75, 1.5, -1.3)
+GroupID = "trigger1"
+
+[node name="door2" parent="." unique_id=629169769 instance=ExtResource("4_78awf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4894326, 0.5, -1.235539)
+GroupID = "target1"
+
+[node name="door3" parent="." unique_id=1976298244 instance=ExtResource("4_78awf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.519946, 0.50000024, -1.3018342)
+GroupID = "target1"
+
+[node name="Lever3" parent="." unique_id=2041175718 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(-4.371139e-08, 0, 1, 1, -4.371139e-08, 4.371139e-08, 4.371139e-08, 1, 1.9106855e-15, 0.13755155, 2.5889533, -1.4297439)
+GroupID = "trigger1"
+
+[node name="Button" parent="." unique_id=2078991864 instance=ExtResource("8_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20054924, 0.5, -0.2804203)
+GroupID = "trigger2"
