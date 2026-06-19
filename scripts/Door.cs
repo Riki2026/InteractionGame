@@ -1,28 +1,34 @@
 using Godot;
 using System;
 
-public partial class Door : Target
+public partial class Door : Node3D, ITargetable
 {
 	[Export]
 	private AnimationPlayer animationPlayer;
 
-	// public event Action<bool> LeverToggledDoor;
+	[Export]
+	public string TriggerGroupID { get; set; }
 
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		BaseReady();
+		Connections.UpdateTargets += OnUpdateTargets;
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+
 	}
 
-	public override void SwitchToState(bool newState)
+	public void ToggleState(bool newState)
 	{
 		string anim = newState ? "open" : "close";
 		animationPlayer.Play(anim);
 	}
 
+	public void OnUpdateTargets(string triggerGID, bool state)
+	{
+		if (triggerGID != TriggerGroupID) return;
+
+		ToggleState(state);
+	}
 }

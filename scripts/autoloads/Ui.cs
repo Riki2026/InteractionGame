@@ -7,17 +7,16 @@ public partial class Ui : Node
 	[Export]
 	private Label interactionLabel;
 
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		interactionLabel.Visible = false;
-		Player.InteractableHover += PlayerInteractionEvent;
+		InteractionHandler.InteractionEvent += UpdateInteractionDisplay;
 	}
 
 	//unsubscribe
 	public override void _ExitTree()
 	{
-		Player.InteractableHover -= PlayerInteractionEvent;
+		InteractionHandler.InteractionEvent -= UpdateInteractionDisplay;
 	}
 
 
@@ -27,13 +26,13 @@ public partial class Ui : Node
 
 	}
 
-	private void PlayerInteractionEvent(IInteractable intObj)
+	private void UpdateInteractionDisplay(Player player, GodotObject obj)
 	{
-		if (interactionLabel == null)
+		if (interactionLabel is null || player is null)
 		{
 			return;
 		}
 
-		interactionLabel.Visible = intObj is not null;
+		interactionLabel.Visible = obj is IInteractable intObj;
 	}
 }

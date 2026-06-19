@@ -1,8 +1,11 @@
 using Godot;
 using Microsoft.VisualBasic;
 using System;
+using System.Diagnostics;
 
 public interface IInteractable
 {
-	public void Interact();
+	bool IsInteractedWith { get; set; }
+	void Interact();
+	void Release();
 }
