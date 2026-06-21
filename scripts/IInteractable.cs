@@ -5,7 +5,15 @@ using System.Diagnostics;
 
 public interface IInteractable
 {
-	bool IsInteractedWith { get; set; }
+	// UI
+	string InteractionMessage { get; set; }
+	bool ShowInteractionMessage { get; set; }
+
+	// COUNT
+	int MaxInteractionCount { get; set; }
+	int RemainingInteractionCount { get; set; }
+	bool HasLimitedInteractionCount { get; set; }
+
 	void Interact();
 	void Release();
 }

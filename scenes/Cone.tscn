@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dhyi0sxgvv824"]
+
+[ext_resource type="ArrayMesh" uid="uid://bkp1888schik7" path="res://assets/kenney_factory-kit_3.0/Models/OBJ format/cone.obj" id="1_fwv3b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ijqi7"]
+size = Vector3(0.2, 0.3, 0.2)
+
+[node name="Cone" type="RigidBody3D" unique_id=1538125426]
+collision_layer = 2
+collision_mask = 3
+mass = 0.01
+freeze_mode = 1
+
+[node name="Cone" type="MeshInstance3D" parent="." unique_id=1400582764]
+mesh = ExtResource("1_fwv3b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1820463391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.152771, 0)
+shape = SubResource("BoxShape3D_ijqi7")

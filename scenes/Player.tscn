@@ -3,7 +3,12 @@
 [ext_resource type="Script" uid="uid://bfelkv87756kx" path="res://scripts/Player.cs" id="1_p0vlq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0vlq"]
+radius = 0.4
 height = 1.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_p0vlq"]
+radius = 0.05
+height = 0.1
 
 [node name="Player" type="CharacterBody3D" unique_id=1085832464 node_paths=PackedStringArray("interactionRay", "head", "camera")]
 collision_mask = 2
@@ -26,3 +31,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 target_position = Vector3(0, 0, -3)
 collision_mask = 6
 debug_shape_custom_color = Color(0.24705882, 1, 0, 0.10980392)
+
+[node name="Hand" type="Node3D" parent="Head/Camera3D" unique_id=1446354309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37275767, -0.27951962, -0.53138614)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/Hand" unique_id=1978543097]
+mesh = SubResource("SphereMesh_p0vlq")
+
+[node name="Slot" type="Node3D" parent="Head/Camera3D/Hand" unique_id=1204301630]

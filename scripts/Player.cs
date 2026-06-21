@@ -14,6 +14,9 @@ public partial class Player : CharacterBody3D
 	[Export]
 	private Camera3D camera;
 
+	[Export]
+	private Node3D Hand;
+
 	public const float Sensitivity = 0.001f;
 	public const float Speed = 5.0f;
 	public const float JumpVelocity = 4.5f;
@@ -82,6 +85,25 @@ public partial class Player : CharacterBody3D
 			camera.RotateX(-mouseEvent.Relative.Y * Sensitivity);
 			var rot = camera.Rotation;
 			camera.Rotation = new(Math.Clamp(rot.X, Mathf.DegToRad(-75), Mathf.DegToRad(75)), rot.Y, rot.Z);
+		}
+	}
+
+	public bool IsHandEmpty()
+	{
+		return Hand.FindChild("Slot").GetChildCount() == 0;
+	}
+
+	public GodotObject GetItemInHand()
+	{
+		return Hand.FindChild("Slot").GetChild(0);
+	}
+
+	public void SetItemInHand(IPickable item)
+	{
+		Node slot = Hand.FindChild("Slot");
+		if (slot.GetChildCount() == 0)
+		{
+			slot.AddChild(item as Node);
 		}
 	}
 

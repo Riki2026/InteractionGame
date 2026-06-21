@@ -7,6 +7,7 @@ public partial class Ui : Node
 	[Export]
 	private Label interactionLabel;
 
+	private string BaseInteractionMessage = "Press 'E' to interact!";
 	public override void _Ready()
 	{
 		interactionLabel.Visible = false;
@@ -33,6 +34,30 @@ public partial class Ui : Node
 			return;
 		}
 
-		interactionLabel.Visible = obj is IInteractable intObj;
+		if (obj is IInteractable intObj)
+		{
+			if (intObj.ShowInteractionMessage)
+			{
+				interactionLabel.Visible = true;
+
+				if (intObj.InteractionMessage is null)
+				{
+					interactionLabel.Text = BaseInteractionMessage;
+				}
+				else
+				{
+					interactionLabel.Text = intObj.InteractionMessage;
+				}
+			}
+			else
+			{
+				interactionLabel.Visible = false;
+			}
+
+		}
+		else
+		{
+			interactionLabel.Visible = false;
+		}
 	}
 }

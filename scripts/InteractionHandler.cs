@@ -8,7 +8,7 @@ public partial class InteractionHandler : Node
 
 	public static event Action<Player, GodotObject> InteractionEvent;
 
-	private GodotObject lastInteractingObject = null;
+	private IInteractable lastInteractingObject = null;
 
 	public override void _EnterTree()
 	{
@@ -23,8 +23,16 @@ public partial class InteractionHandler : Node
 	}
 	public override void _Ready()
 	{
-		InteractionEvent += PlayerInteraction;
+		// InteractionEvent += PlayerInteraction;
+		InteractionEvent += HandleInteraction;
 	}
+
+	public override void _ExitTree()
+	{
+		// InteractionEvent -= PlayerInteraction;
+		InteractionEvent -= HandleInteraction;
+	}
+
 
 	public override void _Process(double delta)
 	{
@@ -36,28 +44,71 @@ public partial class InteractionHandler : Node
 		InteractionEvent.Invoke(player, obj);
 	}
 
-	public void PlayerInteraction(Player player, GodotObject obj)
+	public void HandleInteraction(Player player, GodotObject obj)
 	{
-		if (obj is null)
+		if (player.IsHandEmpty())
 		{
-			if (lastInteractingObject is IInteractable intObj)
+			InteractionNormal(player, obj);
+		}
+		else
+		{
+			InteractionWithItem(player, obj);
+		}
+	}
+
+	public void InteractionNormal(Player player, GodotObject obj)
+	{
+		IInteractable currentInteractable = obj as IInteractable;
+
+		if (lastInteractingObject != null)
+		{
+			if (!Input.IsActionPressed("interact") || currentInteractable != lastInteractingObject)
 			{
-				intObj.IsInteractedWith = false;
+				lastInteractingObject.Release();
 				lastInteractingObject = null;
 			}
-		}
-		else if (obj is IInteractable intObj)
-		{
-			if (Input.IsActionPressed("interact") && lastInteractingObject is null)
-			{
 
-			}
-			else if (Input.IsActionPressed("interact") && lastInteractingObject is not null)
+			return;
+		}
+
+		if (currentInteractable != null)
+		{
+			if (Input.IsActionJustPressed("interact"))
 			{
-				// intObj.IsInteractedWith = true;
-				lastInteractingObject = (GodotObject)intObj;
-				intObj.Interact();
+				lastInteractingObject = currentInteractable;
+				currentInteractable.Interact();
 			}
 		}
 	}
+
+	public void InteractionWithItem(Player player, GodotObject obj)
+	{
+
+	}
+
+
+	// public void PlayerInteraction(Player player, GodotObject obj)
+	// {
+	// 	IInteractable currentInteractable = obj as IInteractable;
+
+	// 	if (lastInteractingObject != null)
+	// 	{
+	// 		if (!Input.IsActionPressed("interact") || currentInteractable != lastInteractingObject)
+	// 		{
+	// 			lastInteractingObject.Release();
+	// 			lastInteractingObject = null;
+	// 		}
+
+	// 		return;
+	// 	}
+
+	// 	if (currentInteractable != null)
+	// 	{
+	// 		if (Input.IsActionJustPressed("interact"))
+	// 		{
+	// 			lastInteractingObject = currentInteractable;
+	// 			currentInteractable.Interact();
+	// 		}
+	// 	}
+	// }
 }

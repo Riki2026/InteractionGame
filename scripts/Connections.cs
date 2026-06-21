@@ -38,7 +38,6 @@ public partial class Connections : Node
 
 	}
 
-
 	public bool AddTriggerGroup(string groupID)
 	{
 		if (groupID is null) return false;
@@ -51,6 +50,7 @@ public partial class Connections : Node
 		if (!triggerGroups.ContainsKey(triggerGroupID))
 		{
 			GD.PrintErr($"Trigger group '{triggerGroupID}' not found!");
+
 			return;
 		}
 

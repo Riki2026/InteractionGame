@@ -8,6 +8,8 @@
 [ext_resource type="ArrayMesh" uid="uid://dj1f1hoqnghb7" path="res://assets/kenney_factory-kit_3.0/Models/OBJ format/structure-doorway.obj" id="6_kiw3p"]
 [ext_resource type="PackedScene" uid="uid://do8iqpjim1tf7" path="res://scenes/UI.tscn" id="7_kiw3p"]
 [ext_resource type="PackedScene" uid="uid://ccn4e83cffc6f" path="res://scenes/Button.tscn" id="8_400sg"]
+[ext_resource type="PackedScene" uid="uid://cgqjs5i6fpwkq" path="res://scenes/Doorway.tscn" id="9_g4kob"]
+[ext_resource type="PackedScene" uid="uid://dhyi0sxgvv824" path="res://scenes/Cone.tscn" id="10_qy1jj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibkli"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -81,7 +83,26 @@ TriggerGroupID = "2"
 [node name="Lever3" parent="." unique_id=2041175718 instance=ExtResource("3_cpr0p")]
 transform = Transform3D(-4.371139e-08, 0, 1, 1, -4.371139e-08, 4.371139e-08, 4.371139e-08, 1, 1.9106855e-15, 0.13755155, 2.5889533, -1.4297439)
 GroupID = "1"
+MaxInteractionCount = 5
+RemainingInteractionCount = 5
+HasLimitedInteractionCount = true
 
 [node name="Button" parent="." unique_id=2078991864 instance=ExtResource("8_400sg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20054924, 0.5, -0.2804203)
+GroupID = "2"
+
+[node name="Doorway" parent="." unique_id=236356798 instance=ExtResource("9_g4kob")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0853806, 0.51610184, 5.6657095)
+
+[node name="Cone" parent="." unique_id=1538125426 instance=ExtResource("10_qy1jj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2803185, 0.5, 0.6527566)
+
+[node name="Cone2" parent="." unique_id=600299271 instance=ExtResource("10_qy1jj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.118048, 0.49999952, 1.3953724)
+
+[node name="Cone3" parent="." unique_id=2067512773 instance=ExtResource("10_qy1jj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6545763, 0.49999952, 1.2540236)
+
+[node name="Button2" parent="." unique_id=673727436 instance=ExtResource("8_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5424049, 0.49999952, 0.6061804)
 GroupID = "2"

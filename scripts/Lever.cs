@@ -1,63 +1,36 @@
 using Godot;
 using System;
+using System.Net.Http.Headers;
 using System.Runtime.Serialization;
 
-public partial class Lever : Node3D, ITriggerable, IInteractable
+public partial class Lever : Trigger, IInteractable
 {
 	[Export]
 	private AnimationPlayer animationPlayer;
 
-	static event Action<string> TriggerToggled;
-
-	public string GroupID { get; set; }
-	public bool IsInteractedWith { get; set; }
 	public override void _Ready()
 	{
+		BaseReady();
 		Connections.UpdateTriggers += OnUpdateTriggers;
 	}
 
-	public override void _Process(double delta)
-	{
+	public override void _Process(double delta) { }
 
-	}
-
-	public void ToggleState(bool newState)
+	public override void Toggle(bool newState)
 	{
 		string anim = newState ? "toggle-on" : "toggle-off";
 		animationPlayer.Play(anim);
 	}
 
-	public override void _ExitTree()
+	public override void Interact()
 	{
-		Connections.UpdateTriggers -= OnUpdateTriggers;
+		if (!InteractionHelper()) return;
+
+		GD.Print("Hello alma");
+		InvokeTriggerToggled();
 	}
 
-	private void OnUpdateTriggers(string groupID, bool state)
+	public override void Release()
 	{
-		if (GroupID != groupID) return;
-		ToggleState(state);
-	}
-
-	public void Interact()
-	{
-		if (!IsInteractedWith)
-		{
-			IsInteractedWith = true;
-			Trigger();
-		}
-	}
-
-	public void Release()
-	{
-		if (IsInteractedWith)
-		{
-			IsInteractedWith = false;
-			Trigger();
-		}
-	}
-
-	public void Trigger()
-	{
-		TriggerToggled.Invoke(GroupID);
 	}
 }
