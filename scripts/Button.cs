@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Runtime.CompilerServices;
 
 public partial class Button : Trigger, IInteractable
 {
@@ -8,7 +9,7 @@ public partial class Button : Trigger, IInteractable
 
 	public override string InteractionMessage { get; set; } = "Hold 'E' to interact!";
 
-
+	private double cooldown = 0;
 	public override void _Ready()
 	{
 		Connections.UpdateTriggers += OnUpdateTriggers;
@@ -16,7 +17,7 @@ public partial class Button : Trigger, IInteractable
 
 	public override void _Process(double delta)
 	{
-
+		cooldown = Math.Max(0, cooldown - 0.1f);
 	}
 
 	public override void Toggle(bool newState)
@@ -25,12 +26,14 @@ public partial class Button : Trigger, IInteractable
 		animationPlayer.Play(anim);
 	}
 
-	public override void Interact()
+	public override void Interact(InteractionContext context)
 	{
+		if (cooldown != 0f) return;
 		InvokeTriggerToggled();
+		cooldown = 5f;
 	}
 
-	public override void Release()
+	public override void Release(InteractionContext context)
 	{
 		InvokeTriggerToggled();
 	}

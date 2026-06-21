@@ -3,6 +3,6 @@ using System;
 
 public interface IPickable : IInteractable
 {
-	void Pickup();
-	void Drop();
+	void Pickup(InteractionContext context);
+	void Drop(InteractionContext context);
 }

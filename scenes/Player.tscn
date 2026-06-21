@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bfelkv87756kx" path="res://scripts/Player.cs" id="1_p0vlq"]
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p0vlq"]
+radius = 0.4
+height = 1.5
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0vlq"]
 radius = 0.4
 height = 1.5
@@ -10,14 +14,16 @@ height = 1.5
 radius = 0.05
 height = 0.1
 
-[node name="Player" type="CharacterBody3D" unique_id=1085832464 node_paths=PackedStringArray("interactionRay", "head", "camera")]
+[node name="Player" type="CharacterBody3D" unique_id=1085832464 node_paths=PackedStringArray("interactionRay", "head", "camera", "Hand")]
 collision_mask = 2
 script = ExtResource("1_p0vlq")
 interactionRay = NodePath("Head/Camera3D/Interaction")
 head = NodePath("Head")
 camera = NodePath("Head/Camera3D")
+Hand = NodePath("Head/Camera3D/Hand")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=778403093]
+mesh = SubResource("CapsuleMesh_p0vlq")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1823706234]
 shape = SubResource("CapsuleShape3D_p0vlq")

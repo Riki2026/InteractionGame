@@ -14,6 +14,6 @@ public interface IInteractable
 	int RemainingInteractionCount { get; set; }
 	bool HasLimitedInteractionCount { get; set; }
 
-	void Interact();
-	void Release();
+	void Interact(InteractionContext context);
+	void Release(InteractionContext context);
 }

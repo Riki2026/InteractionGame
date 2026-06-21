@@ -22,7 +22,7 @@ public partial class Lever : Trigger, IInteractable
 		animationPlayer.Play(anim);
 	}
 
-	public override void Interact()
+	public override void Interact(InteractionContext context)
 	{
 		if (!InteractionHelper()) return;
 
@@ -30,7 +30,7 @@ public partial class Lever : Trigger, IInteractable
 		InvokeTriggerToggled();
 	}
 
-	public override void Release()
+	public override void Release(InteractionContext context)
 	{
 	}
 }

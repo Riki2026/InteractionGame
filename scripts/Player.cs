@@ -93,6 +93,11 @@ public partial class Player : CharacterBody3D
 		return Hand.FindChild("Slot").GetChildCount() == 0;
 	}
 
+	public Node3D GetHand()
+	{
+		return Hand;
+	}
+
 	public GodotObject GetItemInHand()
 	{
 		return Hand.FindChild("Slot").GetChild(0);
@@ -101,9 +106,25 @@ public partial class Player : CharacterBody3D
 	public void SetItemInHand(IPickable item)
 	{
 		Node slot = Hand.FindChild("Slot");
+		Node pickable = item as Node;
+
+
 		if (slot.GetChildCount() == 0)
 		{
-			slot.AddChild(item as Node);
+			pickable.Reparent(slot);
+			// slot.AddChild(item as Node);
+		}
+	}
+
+	public void RemoveItemInHand()
+	{
+		Node slot = Hand.FindChild("Slot");
+
+		foreach (var child in slot.GetChildren())
+		{
+			child.Reparent(GetParent());
+			// slot.RemoveChild(child);
+			// child.Reparent(Game);
 		}
 	}
 

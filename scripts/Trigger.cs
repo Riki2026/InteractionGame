@@ -21,8 +21,8 @@ public abstract partial class Trigger : Node3D, IInteractable
 	public abstract void Toggle(bool newState);
 	public static event Action<string> TriggerToggled;
 
-	public abstract void Interact();
-	public abstract void Release();
+	public abstract void Interact(InteractionContext context);
+	public abstract void Release(InteractionContext context);
 
 	protected bool InteractionHelper()
 	{

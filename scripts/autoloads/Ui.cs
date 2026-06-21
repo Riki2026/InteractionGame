@@ -27,33 +27,27 @@ public partial class Ui : Node
 
 	}
 
-	private void UpdateInteractionDisplay(Player player, GodotObject obj)
+	private void UpdateInteractionDisplay(InteractionContext context)
 	{
-		if (interactionLabel is null || player is null)
+		IInteractable intObj = context.InteractableObject;
+
+		if (interactionLabel is null || context.Player is null)
 		{
 			return;
 		}
 
-		if (obj is IInteractable intObj)
+		if (intObj.ShowInteractionMessage)
 		{
-			if (intObj.ShowInteractionMessage)
-			{
-				interactionLabel.Visible = true;
+			interactionLabel.Visible = true;
 
-				if (intObj.InteractionMessage is null)
-				{
-					interactionLabel.Text = BaseInteractionMessage;
-				}
-				else
-				{
-					interactionLabel.Text = intObj.InteractionMessage;
-				}
+			if (intObj.InteractionMessage is null)
+			{
+				interactionLabel.Text = BaseInteractionMessage;
 			}
 			else
 			{
-				interactionLabel.Visible = false;
+				interactionLabel.Text = intObj.InteractionMessage;
 			}
-
 		}
 		else
 		{

@@ -6,7 +6,7 @@ public partial class InteractionHandler : Node
 	private static InteractionHandler _instance = null;
 	public static InteractionHandler Instance => _instance;
 
-	public static event Action<Player, GodotObject> InteractionEvent;
+	public static event Action<InteractionContext> InteractionEvent;
 
 	private IInteractable lastInteractingObject = null;
 
@@ -41,30 +41,33 @@ public partial class InteractionHandler : Node
 
 	public void InvokePlayerInteractionEvent(Player player, GodotObject obj)
 	{
-		InteractionEvent.Invoke(player, obj);
+		if (obj is not IInteractable) return;
+
+		InteractionContext context = new(player, obj as IInteractable);
+		InteractionEvent.Invoke(context);
 	}
 
-	public void HandleInteraction(Player player, GodotObject obj)
+	public void HandleInteraction(InteractionContext context)
 	{
-		if (player.IsHandEmpty())
+		if (context.Player.IsHandEmpty())
 		{
-			InteractionNormal(player, obj);
+			InteractionNormal(context);
 		}
 		else
 		{
-			InteractionWithItem(player, obj);
+			InteractionWithItem(context);
 		}
 	}
 
-	public void InteractionNormal(Player player, GodotObject obj)
+	public void InteractionNormal(InteractionContext context)
 	{
-		IInteractable currentInteractable = obj as IInteractable;
+		IInteractable currentInteractable = context.InteractableObject;
 
 		if (lastInteractingObject != null)
 		{
 			if (!Input.IsActionPressed("interact") || currentInteractable != lastInteractingObject)
 			{
-				lastInteractingObject.Release();
+				lastInteractingObject.Release(context);
 				lastInteractingObject = null;
 			}
 
@@ -76,14 +79,14 @@ public partial class InteractionHandler : Node
 			if (Input.IsActionJustPressed("interact"))
 			{
 				lastInteractingObject = currentInteractable;
-				currentInteractable.Interact();
+				currentInteractable.Interact(context);
 			}
 		}
 	}
 
-	public void InteractionWithItem(Player player, GodotObject obj)
+	public void InteractionWithItem(InteractionContext context)
 	{
-
+		InteractionNormal(context);
 	}
 
 
